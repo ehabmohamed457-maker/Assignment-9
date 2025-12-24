@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ContactHub - Smart Contact Manager</title>
+    <link rel="icon" href="./images/COLOURBOX26982615.webp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Bootstrap -->
+    <link href="./css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="./css/css/all.min.css" rel="stylesheet" />
+    <!-- Sweet alert -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.10/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+    <!-- my css -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar bg-white shadow-sm px-4 position-fixed w-100 top-0 z-2">
+      <div class="container-lg">
+        <div class="d-flex align-items-center gap-2">
+          <div class="icon-box">
+            <i class="fa-solid fa-address-book"></i>
+          </div>
+          <div>
+            <h1 class="fs-4 fw-bold m-0">
+              Contact<span style="color: blueviolet">Hub</span>
+            </h1>
+            <div class="text-muted small">Smart Contact Manager</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-primary rounded-3" id="addContactBotton">
+            <i class="fa-solid fa-plus me-1"></i> Add Contact
+          </button>
+          <i class="fa-regular fa-bell fs-5 d-none d-lg-inline"></i>
+          <i class="fa-solid fa-gear fs-5 d-none d-lg-inline"></i>
+          <img src="./images/avatar-4 (2).jpg" class="rounded-3" alt="" />
+        </div>
+      </div>
+    </nav>
+
+    <main class="container-lg px-5 mt-5 pt-5">
+      <div class="row g-4 mb-4">
+        <div class="col-lg-4">
+          <div class="stat-card bg-white box">
+            <div class="icon-box bg-primary">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <div>
+              <small class="text-muted">TOTAL</small>
+              <h4 class="mb-0" id="totalContacts">0</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="stat-card bg-white box">
+            <div class="icon-box bg-warning">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+              <small class="text-muted">FAVORITES</small>
+              <h4 class="mb-0" id="favoriteCount">0</h4>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="stat-card bg-white box">
+            <div class="icon-box bg-danger">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+              <small class="text-muted">EMERGENCY</small>
+              <h4 class="mb-0" id="emergencyCount">0</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Main Content -->
+      <div class="row">
+        <!-- Contacts -->
+        <div class="col-lg-9">
+          <h3 class="fw-bold">All Contacts</h3>
+          <p class="text-muted" id="contactsNum"></p>
+
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search by name, phone, or email..."
+            id="searchInput"
+          />
+          <div
+            class="empty-state py-5 row gy-3 text-center"
+            id="displayArea"
+          ></div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+          <div class="side-card mb-4 p-0">
+            <div
+              class="d-flex align-items-center gap-2 mb-2 bg-warning-subtle p-3 rounded-top-4"
+            >
+              <div class="icon-box bg-warning">
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div>
+                <strong class="d-block">Favorites</strong>
+                <small class="text-muted fs-10"
+                  >Quick access to starred contacts</small
+                >
+              </div>
+            </div>
+            <div class="mt-3 text-muted px-3 py-4" id="favoriteDisplayAres">
+            </div>
+          </div>
+          <div class="side-card p-0 mb-sm-5 mb-lg-0">
+            <div
+              class="d-flex align-items-center gap-2 mb-2 bg-danger-subtle p-3 rounded-top-4"
+            >
+              <div class="icon-box bg-danger">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <strong class="d-block">Emergency</strong>
+                <small class="text-muted fs-10"
+                  >Important contacts for urgent calls</small
+                >
+              </div>
+            </div>
+            <div class="mt-3 text-muted px-3 py-4" id="emergencyDisplayAres">
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Form -->
+
+    <div class="contact-modal-backdrop d-none z-3" id="form">
+      <div class="contact-modal w-50">
+        <!-- Header -->
+        <div class="modal-header-custom">
+          <h5>Add New Contact</h5>
+          <span class="close-btn fs-2" id="closeFormBotton"
+            ><i class="fa-solid fa-xmark fa-2xs"></i
+          ></span>
+        </div>
+        <!-- Body -->
+        <form class="modal-body-custom">
+          <!-- Avatar -->
+          <div class="text-center mb-4">
+            <div class="avatar-circle mb-2">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <button class="btn btn-light btn-sm">
+              <label for="imageInput">
+                <i class="fa-solid fa-camera me-1"></i>
+                Change Photo
+              </label>
+              <input type="file" id="imageInput" class="d-none" />
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="fullNameInput"
+              >Full Name <span>*</span></label
+            >
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="Enter full name"
+              id="fullNameInput"
+            />
+            <p id="contactNameErrorMsg" class="text-danger fs-12 d-none">
+              Name should contain only letters and spaces (2-50 characters)
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="phoneNumberInput"
+              >Phone Number <span>*</span></label
+            >
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="e.g., 01012345678"
+              id="phoneNumberInput"
+            />
+            <p id="contactPhoneErrorMsg" class="text-danger fs-12 d-none">
+              Please enter a valid Egyptian phone number
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="emailInput">Email Address</label>
+            <input
+              type="email"
+              class="form-control custom-input"
+              placeholder="name@example.com"
+              id="emailInput"
+            />
+            <p id="contactEmailErrorMsg" class="text-danger fs-12 d-none">
+              Please enter a valid email address
+            </p>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="addressInput">Address</label>
+            <input
+              type="text"
+              class="form-control custom-input"
+              placeholder="Enter address"
+              id="addressInput"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="groupInbut">Group</label>
+            <select class="form-select custom-input" id="groupInbut">
+              <option value="">Select a group</option>
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+              <option value="work">Work</option>
+              <option value="school">School</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="noteInput">Notes</label>
+            <textarea
+              class="form-control custom-input"
+              rows="2"
+              placeholder="Add notes about this contact"
+              id="noteInput"
+            ></textarea>
+          </div>
+
+          <div class="d-flex gap-4">
+            <label class="custom-check">
+              <input
+                type="checkbox"
+                id="favoriteCheck"
+                name="Favorite"
+                value="Favorite"
+              />
+              <span
+                ><i class="fa-solid fa-star text-warning"></i> Favorite</span
+              >
+            </label>
+
+            <label class="custom-check">
+              <input
+                type="checkbox"
+                id="emergencyCheck"
+                name="Emergency"
+                value="Emergency"
+              />
+              <span
+                ><i class="fa-solid fa-heart-pulse text-danger"></i>
+                Emergency</span
+              >
+            </label>
+          </div>
+          <!-- Footer -->
+          <div class="modal-footer-custom row">
+            <button
+              class="btn btn-light rounded-3 py-2 col-6"
+              id="cancelBotton"
+            >
+              Cancel
+            </button>
+            <button
+              class="btn btn-primary rounded-3 py-2 col-6"
+              id="saveBotton"
+              type="submit"
+            >
+              <i class="fa-solid fa-check me-1"></i> Save Contact
+            </button>
+            <button
+              class="btn btn-primary rounded-3 py-2 col-6 d-none"
+              id="updateBotton"
+              type="submit"
+            >
+              <i class="fa-solid fa-check me-1"></i> Save Contact
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.10/dist/sweetalert2.all.min.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
